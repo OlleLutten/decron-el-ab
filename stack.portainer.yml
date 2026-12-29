@@ -1,0 +1,19 @@
+# Portainer → Stacks → Repository. GitHub Packages behöver åtkomst om repot är privat.
+services:
+  decron-web:
+    image: ghcr.io/ollelutten/decron-el-ab:latest
+    restart: unless-stopped
+    ports:
+      - "3088:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATA_DIR: /data
+    volumes:
+      - decron_data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  decron_data:

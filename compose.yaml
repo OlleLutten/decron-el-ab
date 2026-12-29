@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3088}:3000"
+    environment:
+      PORT: "3000"
+      DATA_DIR: /data
+    volumes:
+      - decron_data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  decron_data:
